@@ -16,34 +16,6 @@ namespace RpgBlazor.Services
         {
             _http = http;
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         public async Task<UsuarioViewModel> AutenticarAsync(UsuarioViewModel usuario)
         {
             var content = new StringContent(JsonSerializer.Serialize(usuario));

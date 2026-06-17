@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "69barYVIIIM=",
+  "dgSpecHash": "1BKRX7xjK9A=",
   "success": true,
-  "projectFilePath": "D:\\2DS\\2) DS\\A16 09-06-2026\\RpgBlazor\\RpgBlazor.csproj",
+  "projectFilePath": "D:\\2DS\\2) DS\\A17 16-06-2026\\RpgBlazor\\RpgBlazor.csproj",
   "expectedPackageFiles": [
     "D:\\NugetPackages\\blazored.localstorage\\4.5.0\\blazored.localstorage.4.5.0.nupkg.sha512",
-    "D:\\NugetPackages\\microsoft.aspnetcore.app.internal.assets\\10.0.1\\microsoft.aspnetcore.app.internal.assets.10.0.1.nupkg.sha512"
+    "D:\\NugetPackages\\microsoft.aspnetcore.app.internal.assets\\10.0.9\\microsoft.aspnetcore.app.internal.assets.10.0.9.nupkg.sha512"
   ],
   "logs": []
 }

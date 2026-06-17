@@ -1,0 +1,121 @@
+@page "/personagens/index"
+@rendermode InteractiveServer
+@inject RpgBlazor.Services.PersonagemService PersonagemService
+@inject ILocalStorageService localStorage
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+@using RpgBlazor.Models
+@using Blazored.LocalStorage
+@using RpgBlazor.Models.Enuns
+
+@if (!string.IsNullOrEmpty(mensagem))
+{
+    <div class="alert alert-success">@mensagem</div>
+}
+else if (!string.IsNullOrEmpty(mensagemErro))
+{
+    <div class="alert alert-danger">@mensagemErro</div>
+}
+
+<PageTitle>Personagens</PageTitle>
+
+<h1>Personagens</h1>
+<p>Listagem de Personagens</p>
+
+<NavLink class="btn btn-info" href="/personagens/cadastro">
+    <i class="bi bi-plus-lg"></i> Novo
+</NavLink>
+
+@if (lista == null)
+{
+    <p><em>Carregando...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Classe</th>
+                <th>Pontos Vida</th>
+                <th>Disputas</th>
+                <th>Vitórias</th>
+                <th>Derrotas</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var personagens in lista)
+            {
+                <tr>
+                    <td>@personagens.Id</td>
+                    <td>@personagens.Nome</td>
+                    <td>@personagens.Classe</td>
+                    <td>@personagens.PontosVida</td>
+                    <td>@personagens.Disputas</td>
+                    <td>@personagens.Vitorias</td>
+                    <td>@personagens.Derrotas</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm"
+                                @onclick="() => EditarPersonagem(personagens.Id)">
+                            <i class="bi bi-pencil"></i> Editar
+                        </button>
+
+                        <button class="btn btn-danger btn-sm"
+                                @onclick="() => ExcluirPersonagem(personagens.Id)">
+                            <i class="bi bi-trash"></i> Excluir
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code
+{
+    private List<PersonagemViewModel> lista = null;
+    private string mensagem = string.Empty;
+    private string mensagemErro = string.Empty;
+
+    private async Task CarregarPersonagens()
+    {
+        var token = await localStorage.GetItemAsync<string>("UsuarioToken");
+        lista = await PersonagemService.GetAllAsync(token);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            if (firstRender)
+                await CarregarPersonagens();
+        }
+        catch (Exception ex)
+        {
+            mensagemErro = ex.Message;
+        }
+        finally
+        {
+            StateHasChanged();
+        }
+    }
+
+    private void EditarPersonagem(int id)
+    {
+        Navigation.NavigateTo($"/personagens/cadastro/{id}");
+    }
+
+    private async Task ExcluirPersonagem(int id)
+    {
+        if (await JS.InvokeAsync<bool>("confirm", $"Deseja realmente excluir o personagem {id}?"))
+        {
+            var token = await localStorage.GetItemAsync<string>("UsuarioToken");
+            await PersonagemService.DeleteAsync(token, id);
+            lista = await PersonagemService.GetAllAsync(token);
+        }
+    }
+}
