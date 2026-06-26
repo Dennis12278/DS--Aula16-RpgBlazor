@@ -7,6 +7,7 @@
 @using RpgBlazor.Models
 @using Blazored.LocalStorage;
 @using System.Security.AccessControl
+@using RpgBlazor.Extensions
 
 <EditForm Model="@personagem" OnValidSubmit="CadastroPersonagem">
     <DataAnnotationsValidator />
@@ -37,10 +38,13 @@
         <label>Classe:</label>
         <InputSelect @bind-Value="personagem.Classe" class="form-control">
             <option value="0">---Selecione---</option>
-            @foreach (var item in Enum.GetValues(typeof(RpgBlazor.Models.Enuns.ClassEnum)))
+
+            @foreach (var item in Enum.GetValues(typeof(RpgBlazor.Models.Enuns.ClassEnum))
+                .Cast<RpgBlazor.Models.Enuns.ClassEnum>())
             {
-                <option value="@item">@item</option>
+                <option value="@item">@item.GetDisplayName()</option>
             }
+
         </InputSelect>
     </div>
 
@@ -74,7 +78,7 @@
             }
             else
             {
-                await PersonagemService.InsertAsync(token, personagem);
+                await PersonagemService.EditAsync(token, personagem);
 
                 mensagem = "Personagem atualizado com sucesso!";
             }

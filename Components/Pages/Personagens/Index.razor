@@ -89,19 +89,8 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        try
-        {
-            if (firstRender)
-                await CarregarPersonagens();
-        }
-        catch (Exception ex)
-        {
-            mensagemErro = ex.Message;
-        }
-        finally
-        {
-            StateHasChanged();
-        }
+        if (firstRender)
+            await CarregarPersonagens();
     }
 
     private void EditarPersonagem(int id)
